@@ -1,26 +1,89 @@
+@import url("https://cdn.jsdelivr.net/npm/pretendard/dist/web/static/pretendard.css");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f7f3ec;
+  --paper-strong: #efe7db;
+  --surface: #f0e9de;
+  --ink: #141414;
+  --muted-ink: #5d5a55;
+  --paper-muted: rgba(247, 243, 236, 0.78);
+  --accent: #c4632d;
+  --accent-strong: #9a4b20;
+  --accent-soft: rgba(196, 99, 45, 0.1);
+  --line: rgba(18, 26, 24, 0.1);
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+  --font-display: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-body);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    radial-gradient(circle at top right, rgba(196, 99, 45, 0.1), transparent 28%),
+    linear-gradient(180deg, #f8f4ee 0%, #f7f3ec 100%);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+  background:
+    linear-gradient(180deg, rgba(20, 20, 20, 0.01), rgba(20, 20, 20, 0)),
+    radial-gradient(circle at top left, rgba(196, 99, 45, 0.07), transparent 24%),
+    var(--paper);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(rgba(17, 23, 21, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 23, 21, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 92%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(209, 146, 92, 0.28);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+  letter-spacing: -0.04em;
+}
+
+.editorial-shell {
+  position: relative;
+}
+
+.editorial-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 720px;
+  background:
+    radial-gradient(circle at 85% 14%, rgba(196, 99, 45, 0.13), transparent 20%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 85%);
+  pointer-events: none;
 }
